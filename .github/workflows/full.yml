@@ -1,0 +1,39 @@
+name: recitation-full
+on:
+  push:
+    branches: [align-tools]
+    paths: ['tools/full.txt']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        rw: [r1, r3]
+        part: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install faster-whisper==1.1.1 requests
+      - run: python tools/ci_full.py ${{ matrix.rw }} ${{ matrix.part }} 10
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'full-${{ matrix.rw }}-${{ matrix.part }}', path: 'rec/' }
+  collect:
+    needs: get
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: arts }
+      - run: |
+          mkdir -p tools/full/c && for d in arts/*; do cp $d/*.json $d/*.txt tools/full/ 2>/dev/null; cp $d/c/* tools/full/c/ 2>/dev/null; done; ls tools/full/c | wc -l
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          for k in 1 2 3 4 5; do git pull --rebase -q && git add tools/full && git commit -qm "ci: full recitation clips" && git push && break; sleep 8; done
