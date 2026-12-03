@@ -11,14 +11,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0,1,2,3,4]
+        part: [0,1,2,3,4,5,6,7,8,9]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install faster-whisper==1.1.1 requests
       - run: curl -sL -o a.m4a https://raw.githubusercontent.com/naifk1988/shuba-hafs/main/audio/shuba-hafs.m4a
-      - run: python tools/ci_verify.py ${{ matrix.part }} 5
+      - run: python tools/ci_verify.py ${{ matrix.part }} 10
       - uses: actions/upload-artifact@v4
         with: { name: 'out-${{ matrix.part }}', path: 'out_${{ matrix.part }}.jsonl' }
   collect:
