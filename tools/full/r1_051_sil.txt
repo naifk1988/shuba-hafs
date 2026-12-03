@@ -1,0 +1,120 @@
+[silencedetect @ 0x7216ec0021c0] silence_start: 0
+[silencedetect @ 0x7216ec0021c0] silence_end: 1.12425 | silence_duration: 1.12425
+[silencedetect @ 0x7216ec0021c0] silence_start: 6.631083
+[silencedetect @ 0x7216ec0021c0] silence_end: 6.895333 | silence_duration: 0.26425
+[silencedetect @ 0x7216ec0021c0] silence_start: 10.049417
+[silencedetect @ 0x7216ec0021c0] silence_end: 10.41375 | silence_duration: 0.364333
+[silencedetect @ 0x7216ec0021c0] silence_start: 13.485083
+[silencedetect @ 0x7216ec0021c0] silence_end: 14.035375 | silence_duration: 0.550292
+[silencedetect @ 0x7216ec0021c0] silence_start: 17.105917
+[silencedetect @ 0x7216ec0021c0] silence_end: 17.648708 | silence_duration: 0.542792
+[silencedetect @ 0x7216ec0021c0] silence_start: 20.990208
+[silencedetect @ 0x7216ec0021c0] silence_end: 21.473917 | silence_duration: 0.483708
+[silencedetect @ 0x7216ec0021c0] silence_start: 25.978792
+[silencedetect @ 0x7216ec0021c0] silence_end: 26.611833 | silence_duration: 0.633042
+[silencedetect @ 0x7216ec0021c0] silence_start: 30.5165
+[silencedetect @ 0x7216ec0021c0] silence_end: 31.111958 | silence_duration: 0.595458
+[silencedetect @ 0x7216ec0021c0] silence_start: 35.98175
+[silencedetect @ 0x7216ec0021c0] silence_end: 36.932625 | silence_duration: 0.950875
+[silencedetect @ 0x7216ec0021c0] silence_start: 42.321208
+[silencedetect @ 0x7216ec0021c0] silence_end: 42.932667 | silence_duration: 0.611458
+[silencedetect @ 0x7216ec0021c0] silence_start: 45.864208
+[silencedetect @ 0x7216ec0021c0] silence_end: 46.795417 | silence_duration: 0.931208
+[silencedetect @ 0x7216ec0021c0] silence_start: 50.664417
+[silencedetect @ 0x7216ec0021c0] silence_end: 51.049875 | silence_duration: 0.385458
+[silencedetect @ 0x7216ec0021c0] silence_start: 57.345042
+[silencedetect @ 0x7216ec0021c0] silence_end: 57.877167 | silence_duration: 0.532125
+[silencedetect @ 0x7216ec0021c0] silence_start: 87.558167
+[silencedetect @ 0x7216ec0021c0] silence_end: 88.00125 | silence_duration: 0.443083
+[silencedetect @ 0x7216ec0021c0] silence_start: 94.402917
+[silencedetect @ 0x7216ec0021c0] silence_end: 94.698208 | silence_duration: 0.295292
+[silencedetect @ 0x7216ec0021c0] silence_start: 101.343083
+[silencedetect @ 0x7216ec0021c0] silence_end: 101.902333 | silence_duration: 0.55925
+[silencedetect @ 0x7216ec0021c0] silence_start: 108.479708
+[silencedetect @ 0x7216ec0021c0] silence_end: 108.946292 | silence_duration: 0.466583
+[silencedetect @ 0x7216ec0021c0] silence_start: 114.116167
+[silencedetect @ 0x7216ec0021c0] silence_end: 114.668542 | silence_duration: 0.552375
+[silencedetect @ 0x7216ec0021c0] silence_start: 125.10975
+[silencedetect @ 0x7216ec0021c0] silence_end: 125.662417 | silence_duration: 0.552667
+[silencedetect @ 0x7216ec0021c0] silence_start: 131.31425
+[silencedetect @ 0x7216ec0021c0] silence_end: 131.808125 | silence_duration: 0.493875
+[silencedetect @ 0x7216ec0021c0] silence_start: 137.244167
+[silencedetect @ 0x7216ec0021c0] silence_end: 137.820875 | silence_duration: 0.576708
+[silencedetect @ 0x7216ec0021c0] silence_start: 141.31875
+[silencedetect @ 0x7216ec0021c0] silence_end: 141.868583 | silence_duration: 0.549833
+[silencedetect @ 0x7216ec0021c0] silence_start: 149.298417
+[silencedetect @ 0x7216ec0021c0] silence_end: 149.727292 | silence_duration: 0.428875
+[silencedetect @ 0x7216ec0021c0] silence_start: 166.484208
+[silencedetect @ 0x7216ec0021c0] silence_end: 166.97825 | silence_duration: 0.494042
+[silencedetect @ 0x7216ec0021c0] silence_start: 173.958292
+[silencedetect @ 0x7216ec0021c0] silence_end: 174.365583 | silence_duration: 0.407292
+[silencedetect @ 0x7216ec0021c0] silence_start: 186.41425
+[silencedetect @ 0x7216ec0021c0] silence_end: 187.160042 | silence_duration: 0.745792
+[silencedetect @ 0x7216ec0021c0] silence_start: 198.85975
+[silencedetect @ 0x7216ec0021c0] silence_end: 199.146875 | silence_duration: 0.287125
+[silencedetect @ 0x7216ec0021c0] silence_start: 207.431417
+[silencedetect @ 0x7216ec0021c0] silence_end: 207.73 | silence_duration: 0.298583
+[silencedetect @ 0x7216ec0021c0] silence_start: 217.955417
+[silencedetect @ 0x7216ec0021c0] silence_end: 218.697042 | silence_duration: 0.741625
+[silencedetect @ 0x7216ec0021c0] silence_start: 230.232125
+[silencedetect @ 0x7216ec0021c0] silence_end: 230.523625 | silence_duration: 0.2915
+[silencedetect @ 0x7216ec0021c0] silence_start: 239.266375
+[silencedetect @ 0x7216ec0021c0] silence_end: 239.753167 | silence_duration: 0.486792
+[silencedetect @ 0x7216ec0021c0] silence_start: 245.63225
+[silencedetect @ 0x7216ec0021c0] silence_end: 246.084833 | silence_duration: 0.452583
+[silencedetect @ 0x7216ec0021c0] silence_start: 259.304333
+[silencedetect @ 0x7216ec0021c0] silence_end: 259.634042 | silence_duration: 0.329708
+[silencedetect @ 0x7216ec0021c0] silence_start: 267.018542
+[silencedetect @ 0x7216ec0021c0] silence_end: 267.373875 | silence_duration: 0.355333
+[silencedetect @ 0x7216ec0021c0] silence_start: 274.194792
+[silencedetect @ 0x7216ec0021c0] silence_end: 274.79325 | silence_duration: 0.598458
+[silencedetect @ 0x7216ec0021c0] silence_start: 281.990792
+[silencedetect @ 0x7216ec0021c0] silence_end: 282.518083 | silence_duration: 0.527292
+[silencedetect @ 0x7216ec0021c0] silence_start: 290.445458
+[silencedetect @ 0x7216ec0021c0] silence_end: 290.773083 | silence_duration: 0.327625
+[silencedetect @ 0x7216ec0021c0] silence_start: 301.277
+[silencedetect @ 0x7216ec0021c0] silence_end: 301.642708 | silence_duration: 0.365708
+[silencedetect @ 0x7216ec0021c0] silence_start: 313.102125
+[silencedetect @ 0x7216ec0021c0] silence_end: 313.575792 | silence_duration: 0.473667
+[silencedetect @ 0x7216ec0021c0] silence_start: 320.60175
+[silencedetect @ 0x7216ec0021c0] silence_end: 321.407292 | silence_duration: 0.805542
+[silencedetect @ 0x7216ec0021c0] silence_start: 330.434083
+[silencedetect @ 0x7216ec0021c0] silence_end: 330.806958 | silence_duration: 0.372875
+[silencedetect @ 0x7216ec0021c0] silence_start: 337.945125
+[silencedetect @ 0x7216ec0021c0] silence_end: 338.398125 | silence_duration: 0.453
+[silencedetect @ 0x7216ec0021c0] silence_start: 347.022
+[silencedetect @ 0x7216ec0021c0] silence_end: 347.62175 | silence_duration: 0.59975
+[silencedetect @ 0x7216ec0021c0] silence_start: 354.701167
+[silencedetect @ 0x7216ec0021c0] silence_end: 355.208917 | silence_duration: 0.50775
+[silencedetect @ 0x7216ec0021c0] silence_start: 364.536958
+[silencedetect @ 0x7216ec0021c0] silence_end: 365.139625 | silence_duration: 0.602667
+[silencedetect @ 0x7216ec0021c0] silence_start: 387.502792
+[silencedetect @ 0x7216ec0021c0] silence_end: 387.842667 | silence_duration: 0.339875
+[silencedetect @ 0x7216ec0021c0] silence_start: 398.080083
+[silencedetect @ 0x7216ec0021c0] silence_end: 398.654917 | silence_duration: 0.574833
+[silencedetect @ 0x7216ec0021c0] silence_start: 404.471125
+[silencedetect @ 0x7216ec0021c0] silence_end: 404.987833 | silence_duration: 0.516708
+[silencedetect @ 0x7216ec0021c0] silence_start: 413.770833
+[silencedetect @ 0x7216ec0021c0] silence_end: 414.227625 | silence_duration: 0.456792
+[silencedetect @ 0x7216ec0021c0] silence_start: 425.907167
+[silencedetect @ 0x7216ec0021c0] silence_end: 426.478083 | silence_duration: 0.570917
+[silencedetect @ 0x7216ec0021c0] silence_start: 438.233208
+[silencedetect @ 0x7216ec0021c0] silence_end: 438.491917 | silence_duration: 0.258708
+[silencedetect @ 0x7216ec0021c0] silence_start: 452.9955
+[silencedetect @ 0x7216ec0021c0] silence_end: 453.510667 | silence_duration: 0.515167
+[silencedetect @ 0x7216ec0021c0] silence_start: 461.706667
+[silencedetect @ 0x7216ec0021c0] silence_end: 462.059583 | silence_duration: 0.352917
+[silencedetect @ 0x7216ec0021c0] silence_start: 469.969375
+[silencedetect @ 0x7216ec0021c0] silence_end: 470.358417 | silence_duration: 0.389042
+[silencedetect @ 0x7216ec0021c0] silence_start: 478.219708
+[silencedetect @ 0x7216ec0021c0] silence_end: 478.831583 | silence_duration: 0.611875
+[silencedetect @ 0x7216ec0021c0] silence_start: 487.542667
+[silencedetect @ 0x7216ec0021c0] silence_end: 488.326208 | silence_duration: 0.783542
+[silencedetect @ 0x7216ec0021c0] silence_start: 501.550542
+[silencedetect @ 0x7216ec0021c0] silence_end: 501.869333 | silence_duration: 0.318792
+[silencedetect @ 0x7216ec0021c0] silence_start: 510.365625
+[silencedetect @ 0x7216ec0021c0] silence_end: 510.88925 | silence_duration: 0.523625
+[silencedetect @ 0x7216ec0021c0] silence_start: 522.473875
+[silencedetect @ 0x7216ec0021c0] silence_end: 522.98975 | silence_duration: 0.515875
+[silencedetect @ 0x7216ec0021c0] silence_start: 531.87175
+[silencedetect @ 0x7216ec0021c0] silence_end: 534.192 | silence_duration: 2.32025

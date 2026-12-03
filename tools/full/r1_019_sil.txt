@@ -1,0 +1,32 @@
+[silencedetect @ 0x777b980021c0] silence_start: 0
+[silencedetect @ 0x777b980021c0] silence_end: 0.44375 | silence_duration: 0.44375
+[silencedetect @ 0x777b980021c0] silence_start: 6.332208
+[silencedetect @ 0x777b980021c0] silence_end: 6.65725 | silence_duration: 0.325042
+[silencedetect @ 0x777b980021c0] silence_start: 249.713958
+[silencedetect @ 0x777b980021c0] silence_end: 250.164542 | silence_duration: 0.450583
+[silencedetect @ 0x777b980021c0] silence_start: 287.868542
+[silencedetect @ 0x777b980021c0] silence_end: 288.439625 | silence_duration: 0.571083
+[silencedetect @ 0x777b980021c0] silence_start: 306.389417
+[silencedetect @ 0x777b980021c0] silence_end: 306.812208 | silence_duration: 0.422792
+[silencedetect @ 0x777b980021c0] silence_start: 319.213917
+[silencedetect @ 0x777b980021c0] silence_end: 319.841417 | silence_duration: 0.6275
+[silencedetect @ 0x777b980021c0] silence_start: 400.797917
+[silencedetect @ 0x777b980021c0] silence_end: 401.122958 | silence_duration: 0.325042
+[silencedetect @ 0x777b980021c0] silence_start: 424.851125
+[silencedetect @ 0x777b980021c0] silence_end: 425.336375 | silence_duration: 0.48525
+[silencedetect @ 0x777b980021c0] silence_start: 600.345792
+[silencedetect @ 0x777b980021c0] silence_end: 600.603125 | silence_duration: 0.257333
+[silencedetect @ 0x777b980021c0] silence_start: 612.772792
+[silencedetect @ 0x777b980021c0] silence_end: 613.056333 | silence_duration: 0.283542
+[silencedetect @ 0x777b980021c0] silence_start: 739.407333
+[silencedetect @ 0x777b980021c0] silence_end: 739.678167 | silence_duration: 0.270833
+[silencedetect @ 0x777b980021c0] silence_start: 774.983708
+[silencedetect @ 0x777b980021c0] silence_end: 775.656208 | silence_duration: 0.6725
+[silencedetect @ 0x777b980021c0] silence_start: 899.502417
+[silencedetect @ 0x777b980021c0] silence_end: 899.815917 | silence_duration: 0.3135
+[silencedetect @ 0x777b980021c0] silence_start: 1052.445667
+[silencedetect @ 0x777b980021c0] silence_end: 1052.786625 | silence_duration: 0.340958
+[silencedetect @ 0x777b980021c0] silence_start: 1062.396875
+[silencedetect @ 0x777b980021c0] silence_end: 1062.662208 | silence_duration: 0.265333
+[silencedetect @ 0x777b980021c0] silence_start: 1093.857083
+[silencedetect @ 0x777b980021c0] silence_end: 1096.056 | silence_duration: 2.198917

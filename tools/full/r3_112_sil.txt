@@ -1,0 +1,12 @@
+[silencedetect @ 0x74bb480021c0] silence_start: 0
+  Stream #0:0: Video: wrapped_avframe, yuvj420p(pc, bt470bg/unknown/unknown, progressive), 200x159 [SAR 120:120 DAR 200:159], q=2-31, 200 kb/s, silence_end: 0.41873 | silence_duration: 0.41873
+[silencedetect @ 0x74bb480021c0] silence_start: 5.491973
+[silencedetect @ 0x74bb480021c0] silence_end: 6.472109 | silence_duration: 0.980136
+[silencedetect @ 0x74bb480021c0] silence_start: 8.967891
+[silencedetect @ 0x74bb480021c0] silence_end: 9.989433 | silence_duration: 1.021542
+[silencedetect @ 0x74bb480021c0] silence_start: 12.082222
+[silencedetect @ 0x74bb480021c0] silence_end: 13.146531 | silence_duration: 1.064308
+[silencedetect @ 0x74bb480021c0] silence_start: 15.714422
+[silencedetect @ 0x74bb480021c0] silence_end: 16.703855 | silence_duration: 0.989433
+[silencedetect @ 0x74bb480021c0] silence_start: 20.079274
+[silencedetect @ 0x74bb480021c0] silence_end: 22.151837 | silence_duration: 2.072562

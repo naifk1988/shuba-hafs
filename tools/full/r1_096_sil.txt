@@ -1,0 +1,30 @@
+[silencedetect @ 0x71fd280021c0] silence_start: 0
+[silencedetect @ 0x71fd280021c0] silence_end: 0.621167 | silence_duration: 0.621167
+[silencedetect @ 0x71fd280021c0] silence_start: 5.606
+[silencedetect @ 0x71fd280021c0] silence_end: 6.023583 | silence_duration: 0.417583
+[silencedetect @ 0x71fd280021c0] silence_start: 10.344292
+[silencedetect @ 0x71fd280021c0] silence_end: 10.732208 | silence_duration: 0.387917
+[silencedetect @ 0x71fd280021c0] silence_start: 15.259667
+[silencedetect @ 0x71fd280021c0] silence_end: 15.602208 | silence_duration: 0.342542
+[silencedetect @ 0x71fd280021c0] silence_start: 18.977458
+[silencedetect @ 0x71fd280021c0] silence_end: 19.364125 | silence_duration: 0.386667
+[silencedetect @ 0x71fd280021c0] silence_start: 22.947667
+[silencedetect @ 0x71fd280021c0] silence_end: 23.231417 | silence_duration: 0.28375
+[silencedetect @ 0x71fd280021c0] silence_start: 28.281167
+[silencedetect @ 0x71fd280021c0] silence_end: 28.603375 | silence_duration: 0.322208
+[silencedetect @ 0x71fd280021c0] silence_start: 37.397042
+[silencedetect @ 0x71fd280021c0] silence_end: 37.653542 | silence_duration: 0.2565
+[silencedetect @ 0x71fd280021c0] silence_start: 45.6835
+[silencedetect @ 0x71fd280021c0] silence_end: 46.088625 | silence_duration: 0.405125
+[silencedetect @ 0x71fd280021c0] silence_start: 49.298708
+[silencedetect @ 0x71fd280021c0] silence_end: 49.80775 | silence_duration: 0.509042
+[silencedetect @ 0x71fd280021c0] silence_start: 52.897708
+[silencedetect @ 0x71fd280021c0] silence_end: 53.333875 | silence_duration: 0.436167
+[silencedetect @ 0x71fd280021c0] silence_start: 66.987625
+[silencedetect @ 0x71fd280021c0] silence_end: 67.497458 | silence_duration: 0.509833
+[silencedetect @ 0x71fd280021c0] silence_start: 87.738167
+[silencedetect @ 0x71fd280021c0] silence_end: 88.030625 | silence_duration: 0.292458
+[silencedetect @ 0x71fd280021c0] silence_start: 90.790042
+[silencedetect @ 0x71fd280021c0] silence_end: 91.115958 | silence_duration: 0.325917
+[silencedetect @ 0x71fd280021c0] silence_start: 98.820625
+[silencedetect @ 0x71fd280021c0] silence_end: 100.896 | silence_duration: 2.075375
