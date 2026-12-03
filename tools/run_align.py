@@ -22,7 +22,7 @@ for i,t in enumerate(toks):
 rows=[l.split('|') for l in open('rows.txt').read().split('\n')]
 rows=[(int(a),int(b),[int(x) for x in c.split(',')],[x for x in e.split(',') if x]) for a,b,c,e in rows]
 # walk marks; track current surah from surah marks
-out=[];cur=None;ri=None
+out=[];cur=int(sys.argv[2]) if len(sys.argv)>2 else None;ri=None
 allb=[m[1] for m in marks]+[len(W)]
 for mi,m in enumerate(marks):
     if m[0]=='s': cur=m[2]; continue
