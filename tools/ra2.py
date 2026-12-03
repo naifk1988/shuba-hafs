@@ -79,7 +79,15 @@ for s,ms in groups:
             # shrink the previous row's end
             pr=res[R[idx-1][0]] if R[idx-1][0] in res else None
             if pr and pr[1]>st: pr[1]=W[q-1][1] if q>0 else st
-        else: res[r[0]]=[0,0,'x',mi]
+        else:
+            # a mark between the neighbours that matched no row (misheard number): take it if it is the only one
+            nx=next((R[kk][0] for kk in range(idx+1,len(R)) if R[kk][0] in matched),None)
+            lo=mi; hi=res[nx][3] if nx is not None else (ms[-1]+1)
+            used={v[3] for v in res.values()}
+            free=[x for x in ms if lo<x<hi and x not in used]
+            if len(free)==1:
+                a2,b2=blk(free[0]);res[r[0]]=[W[a2][0],W[b2-1][1],'m' if verified(r,a2,b2) else 'mu',free[0]]
+            else: res[r[0]]=[0,0,'x',mi]
 out=['%d:%d,%d%s'%(k,round(v[0]*10),round(v[1]*10),'' if v[2]=='v' else '/'+v[2]) for k,v in sorted(res.items())]
 open(part+'.al2','w').write(' '.join(out))
 print(len(res))
