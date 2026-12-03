@@ -1,0 +1,18 @@
+name: everyayah-hafs
+on:
+  push:
+    branches: [align-tools]
+    paths: ['tools/ea.txt']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python3 tools/ci_ea.py
+      - run: |
+          mkdir -p tools/ea && cp ea/* tools/ea/
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          for k in 1 2 3 4 5; do git pull --rebase -q && git add tools/ea && git commit -qm "ci: everyayah hafs" && git push && break; sleep 8; done
