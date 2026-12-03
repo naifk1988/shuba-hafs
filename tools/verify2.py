@@ -12,7 +12,7 @@ m = WhisperModel("deepdml/faster-whisper-large-v3-turbo-ct2", device="cpu", comp
 def sk(s): return re.sub('[اويءئؤى]', '', re.sub(r'[^ء-ي]', '', n(s)))
 ANN = lambda t: bool(re.match(r'^(ال)?اي(ه|تان|تين|ات)$', t)) or t in ('عليات', 'سوره')
 def tr(s, e):
-    segs, _ = m.transcribe(a[int(s*16000):int(e*16000)], language="ar", beam_size=5, vad_filter=False,
+    segs, _ = m.transcribe(a[int(s*16000):int(e*16000)], language="ar", beam_size=2, vad_filter=False,
                            condition_on_previous_text=False, word_timestamps=True, initial_prompt="الآية. حفص. شعبة.")
     W = [[s + w.start, s + w.end, w.word.strip()] for x in segs for w in (x.words or [])]
     return W
