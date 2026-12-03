@@ -1,0 +1,33 @@
+name: verify-clips
+on:
+  push:
+    branches: [align-tools]
+    paths: ['tools/ci_clips.txt']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install faster-whisper==1.1.1 requests
+      - run: python tools/ci_clips.py ${{ matrix.part }} 10 $(cat tools/ci_clips.txt)
+      - uses: actions/upload-artifact@v4
+        with: { name: 'clips-${{ matrix.part }}', path: 'clips_${{ matrix.part }}.jsonl' }
+  collect:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: arts }
+      - run: |
+          mkdir -p tools/ci_out && cat arts/*/*.jsonl > tools/ci_out/clips.jsonl && wc -l tools/ci_out/clips.jsonl
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          for k in 1 2 3; do git pull --rebase -q && git add tools/ci_out && git commit -qm "ci: clip results" && git push && break; sleep 5; done
