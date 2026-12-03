@@ -2,7 +2,8 @@ import json,re,sys,difflib
 from ordinal import parse,n
 part=sys.argv[1]; init=int(sys.argv[2]) if len(sys.argv)>2 else None
 d=json.load(open(part))
-W=[[a,b,t.strip()] for s in d for a,b,t in s['w']]
+TMAX=float(sys.argv[3]) if len(sys.argv)>3 else 1e9
+W=[[a,b,t.strip()] for s in d for a,b,t in s['w'] if a<TMAX]
 toks=[n(w[2]).strip('،,.؛:!؟?') for w in W]
 def sk(s): return re.sub('[اويءئؤى]','',re.sub(r'[^ء-ي]','',n(s)))
 SUR=open('sur.txt').read().split()
@@ -14,9 +15,10 @@ for i,t in enumerate(toks):
         if v is None: continue
         marks.append(['a',i,v])
     elif t=='سوره' and i+1<len(toks):
-        nm=''.join(toks[i+1:i+3]); best=max(range(114),key=lambda k:difflib.SequenceMatcher(None,n(SUR[k]),toks[i+1]).ratio())
+        nm=''.join(toks[i+1:i+3]); t1={'ياسين':'يس','صاد':'ص','قاف':'ق','الحق':'الحاقه','عمران':'عمران'}.get(toks[i+1],toks[i+1])
+        best=max(range(114),key=lambda k:difflib.SequenceMatcher(None,n(SUR[k]),t1).ratio())
         if 'عمران' in nm: best=2
-        if difflib.SequenceMatcher(None,n(SUR[best]),toks[i+1]).ratio()>0.7 or best==2: marks.append(['s',i,best+1])
+        if difflib.SequenceMatcher(None,n(SUR[best]),t1).ratio()>=0.6 or best==2: marks.append(['s',i,best+1])
 rows=[l.split('|') for l in open('rows.txt').read().split('\n')]
 rows=[(int(a),int(b),[int(x) for x in c.split(',')],[x for x in e.split(',') if x]) for a,b,c,e in rows]
 bounds=[m[1] for m in marks]+[len(W)]
