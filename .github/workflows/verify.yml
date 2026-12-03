@@ -1,0 +1,33 @@
+name: verify-audio
+on:
+  push:
+    branches: [align-tools]
+    paths: ['tools/ci_rows.json']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install faster-whisper==1.1.1
+      - run: curl -sL -o a.m4a https://raw.githubusercontent.com/naifk1988/shuba-hafs/main/audio/shuba-hafs.m4a
+      - run: python tools/ci_verify.py ${{ matrix.part }} 10
+      - uses: actions/upload-artifact@v4
+        with: { name: 'out-${{ matrix.part }}', path: 'out_${{ matrix.part }}.jsonl' }
+  collect:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: arts }
+      - run: |
+          mkdir -p tools/ci_out && cat arts/*/*.jsonl > tools/ci_out/result.jsonl && wc -l tools/ci_out/result.jsonl
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          git add tools/ci_out && git commit -m "ci: verification results" && git push
