@@ -644,7 +644,9 @@ $("#shBody").addEventListener("click",e=>{const b=e.target.closest(".play");if(b
 const au=$("#au");let auEnd=0,auId=-1;
 function playEntry(id){const e=KH.entries[id];const t=entryTime(e);if(!t)return;
   if(auId===id&&!au.paused){stopAudio();return}
-  auId=id;auEnd=t[1];au.currentTime=t[0];au.play().catch(()=>toast("تعذّر تشغيل الصوت"));
+  auId=id;auEnd=t[1];
+  const go=()=>{au.currentTime=t[0];au.play().catch(()=>toast("تعذّر تشغيل الصوت"))};
+  if(au.readyState>=1)go();else{au.preload="auto";au.addEventListener("loadedmetadata",go,{once:true});au.load()}
   $("#audTxt").textContent=`سورة ${SURAHS[e.s-1]} · الآية ${ar(e.a.join("، "))}`;$("#audBar").classList.add("on");
   document.querySelectorAll(".play").forEach(x=>x.classList.toggle("on",+x.dataset.id===id))}
 function stopAudio(){au.pause();auId=-1;$("#audBar").classList.remove("on");document.querySelectorAll(".play.on").forEach(x=>x.classList.remove("on"))}
