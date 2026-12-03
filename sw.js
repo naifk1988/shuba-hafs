@@ -1,5 +1,5 @@
 // Offline cache: app shell + data (network-first), mushaf pages and fonts (cache-first once fetched).
-const SHELL = "shuba-shell-v6", RUNTIME = "shuba-runtime-v1";
+const SHELL = "shuba-shell-v7", RUNTIME = "shuba-runtime-v1";
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "data/text_preview.json", "data/khilaf.json", "img/head.webp", "icon-192.png", "icon-512.png", "fonts/hafs.18.woff2","fonts/Amiri-Regular.ttf","fonts/Amiri-Bold.ttf","fonts/AmiriQuran-Regular.ttf"];
 
 self.addEventListener("install", e => {
