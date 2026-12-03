@@ -1,5 +1,5 @@
 // Offline cache: app shell + data (network-first), mushaf pages and fonts (cache-first once fetched).
-const SHELL = "shuba-shell-v5", RUNTIME = "shuba-runtime-v1";
+const SHELL = "shuba-shell-v6", RUNTIME = "shuba-runtime-v1";
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "data/text_preview.json", "data/khilaf.json", "img/head.webp", "icon-192.png", "icon-512.png", "fonts/hafs.18.woff2","fonts/Amiri-Regular.ttf","fonts/Amiri-Bold.ttf","fonts/AmiriQuran-Regular.ttf"];
 
 self.addEventListener("install", e => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
-  if (url.origin === location.origin && url.pathname.includes("/audio/")) return; // the long recording streams with range requests
+    if (url.origin === location.origin && url.pathname.includes("/audio/")) return; // media uses range requests; leave it to the browser cache
   if (url.origin === location.origin) {
     // rulings and texts: network first, kept in the long-lived cache so they survive app updates for offline reading
     const keep = url.pathname.includes("/data/") ? RUNTIME : SHELL;
