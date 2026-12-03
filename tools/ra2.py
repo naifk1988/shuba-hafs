@@ -64,8 +64,9 @@ for s,ms in groups:
     for idx,r in enumerate(R):
         if r[0] in res: continue
         if first is None or idx<first: continue
+        if not any(R[kk][0] in matched for kk in range(idx)): continue
         k=idx-1
-        while k>=0 and R[k][0] not in res: k-=1
+        while k>=0 and R[k][0] not in matched: k-=1
         prev=R[k];mi=res[prev[0]][3];a,b=blk(mi)
         anc=[q for q in range(a,b) if toks[q] in HAFS]
         need=idx-k  # this row is the need-th extra in the block
