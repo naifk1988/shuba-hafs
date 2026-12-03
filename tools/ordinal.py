@@ -16,6 +16,11 @@ def parse(words):
         t=re.sub(r'^(وال|ال|و|بعد)','',t) if not t.startswith('بعد') else t
         if t in ('بعد',''): used=i+1; continue
         tt=t
+        if tt not in UNITS and tt not in TENS and tt not in HUND and tt not in ('عشر','عشره'):
+            import difflib
+            keys=list(UNITS)+list(TENS)+[k for k in HUND if HUND[k]]
+            b=max(keys,key=lambda k:difflib.SequenceMatcher(None,k,tt).ratio())
+            if len(tt)>=4 and difflib.SequenceMatcher(None,b,tt).ratio()>=0.75: tt=b
         if tt in UNITS and not (tt in('عاشر','عاشره') and val): val+=UNITS[tt];seen=True;used=i+1;continue
         if tt in ('عشر','عشره') and seen: val+=10;used=i+1;continue
         if tt in TENS: val+=TENS[tt];seen=True;used=i+1;continue

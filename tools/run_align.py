@@ -37,7 +37,9 @@ for mi,m in enumerate(marks):
         used=r[0] in [o[0] for o in out]
         sc=(ok,not used)
         if best is None or sc>best[0]: best=(sc,r)
-    if best: out.append((best[1][0],W[m[1]][0],W[end-1][1] if end>m[1] else W[m[1]][1],int(best[0][0]),int(best[0][1])))
-    else: out.append((-1,W[m[1]][0],0,0,0))
-open(part+'.al','w').write('\n'.join('%d %.1f %.1f %d %d'%o for o in out))
+    hx=[W[k][0] for k in range(m[1],end) if toks[k] in ('حفص','حفظ','حفس','وحفص')]
+    ex=';'.join('%d'%round(x*10) for x in hx[1:])
+    if best: out.append((best[1][0],W[m[1]][0],W[end-1][1] if end>m[1] else W[m[1]][1],int(best[0][0]),int(best[0][1]),ex))
+    else: out.append((-1,W[m[1]][0],W[end-1][1],0,0,ex+'|'+'.'.join(map(str,m[2]))))
+open(part+'.al','w').write('\n'.join('%d %.1f %.1f %d %d %s'%o for o in out))
 print(len(marks),len(out),sum(1 for o in out if o[3]==0))
