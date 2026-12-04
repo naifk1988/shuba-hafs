@@ -1,0 +1,34 @@
+name: words-verify
+on:
+  push:
+    branches: [align-tools]
+    paths: ['tools/w_words.json']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install faster-whisper==1.1.1 requests
+      - run: python tools/ci_w.py ${{ matrix.part }} 10
+      - uses: actions/upload-artifact@v4
+        with: { name: 'w-${{ matrix.part }}', path: 'w_${{ matrix.part }}.jsonl' }
+  collect:
+    needs: get
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: arts }
+      - run: |
+          mkdir -p tools/ci_out && cat arts/*/*.jsonl > tools/ci_out/words.jsonl && wc -l tools/ci_out/words.jsonl
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          git add tools/ci_out && git commit -qm "ci: words verify" && for k in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 8; done
