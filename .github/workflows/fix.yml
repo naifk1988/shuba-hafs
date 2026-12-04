@@ -18,4 +18,4 @@ jobs:
       - run: |
           cp cut/c/* tools/cut/c/ && cp cut/v_0.jsonl tools/cut/fix.jsonl
           git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
-          for k in 1 2 3 4 5; do git pull --rebase -q && git add tools/cut && git commit -qm "ci: fixed clips" && git push && break; sleep 8; done
+          git add tools/cut && git commit -qm "ci: fixed clips" && for k in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 8; done
