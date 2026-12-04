@@ -1,0 +1,21 @@
+name: cut-fix
+on:
+  push:
+    branches: [align-tools]
+    paths: ['tools/r3_fix.json']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install faster-whisper==1.1.1 requests
+      - run: python tools/ci_cut.py 0 1 tools/r3_fix.json
+      - run: |
+          cp cut/c/* tools/cut/c/ && cp cut/v_0.jsonl tools/cut/fix.jsonl
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          for k in 1 2 3 4 5; do git pull --rebase -q && git add tools/cut && git commit -qm "ci: fixed clips" && git push && break; sleep 8; done

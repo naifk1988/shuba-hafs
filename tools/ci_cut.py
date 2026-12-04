@@ -1,7 +1,7 @@
 import json, sys, subprocess, os, av, numpy as np, urllib.request
 from faster_whisper import WhisperModel
 part, nparts = int(sys.argv[1]), int(sys.argv[2])
-B = json.load(open('tools/r3_bounds.json')); os.makedirs('cut/c', exist_ok=True)
+B = json.load(open(sys.argv[3] if len(sys.argv) > 3 else 'tools/r3_bounds.json')); os.makedirs('cut/c', exist_ok=True)
 sur = sorted({int(k.split('_')[0]) for k in B}); mine = sur[part::nparts]
 m = WhisperModel("deepdml/faster-whisper-large-v3-turbo-ct2", device="cpu", compute_type="int8")
 def load(fn):
@@ -25,6 +25,6 @@ for s in mine:
                         '-af', f'afade=t=in:d=0.03,afade=t=out:st={max(0, d-0.08):.2f}:d=0.08', '-movflags', '+faststart', fn], check=True)
         out.write(json.dumps({'k': 's_' + k, 'w': tr(fn)}, ensure_ascii=False) + '\n')
         hk = f'tools/ea/h_{k}.m4a'
-        if os.path.exists(hk): out.write(json.dumps({'k': 'h_' + k, 'w': tr(hk)}, ensure_ascii=False) + '\n')
+        if len(sys.argv) < 4 and os.path.exists(hk): out.write(json.dumps({'k': 'h_' + k, 'w': tr(hk)}, ensure_ascii=False) + '\n')
         out.flush()
     os.remove(src); print(s, flush=True)
