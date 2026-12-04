@@ -306,6 +306,10 @@ body.marks .w.has::after{display:none}
 .play svg{width:16px;height:16px;fill:currentColor}
 .play.on{background:var(--frame)}
 .play[disabled]{opacity:.45}
+.rcs{margin:14px 0 4px;padding:12px;border:1px solid var(--line,#d9d2bf);border-radius:14px;background:rgba(201,162,39,.07)}
+.rcs p{margin:0 0 10px;font:600 14px var(--f-ui);color:var(--frame)}
+.rcs .row{display:flex;flex-wrap:wrap;gap:8px}
+.play.alt{background:var(--frame)}.play.alt.on{background:var(--kh)}
 .khc .bp{font-size:12px;color:var(--ink-soft);margin-inline-start:auto}
 .khc .nt{margin-top:8px}
 .aud{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:65;display:none;align-items:center;gap:10px;background:var(--frame);color:#fff;border-radius:22px;padding:6px 8px 6px 14px;font:600 13px var(--f-ui);box-shadow:0 6px 20px rgba(0,0,0,.25)}
@@ -413,11 +417,11 @@ const st={page:Math.min(604,Math.max(1,store.get("page",2))),mode:window.FORCE_P
 if(!store.get("mig_only_v2",false)){st.hidden=new Set();store.set("hidden",[]);store.set("mig_only_v2",true)}
 let preview=window.TEXT_PREVIEW||null;
 
-let KH=null,KW=new Set();
+let KH=null,KW=new Set(),KR=new Set();
 async function loadData(){
   DATA={books:[],entries:{}};
   try{KH=await (await fetch("data/khilaf.json")).json()}catch(e){KH={entries:[],byKey:{},count:{}}}
-  KH.entries.forEach(e=>e.w.forEach(([k,j])=>KW.add(k+"|"+j)));
+  KH.entries.forEach(e=>e.w.forEach(([k,j])=>KW.add(k+"|"+j)));(KH.rec||[]).forEach(k=>KR.add(k));
   DATA.entries=DATA.entries||{};
   if(!preview){try{preview=await (await fetch("data/text_preview.json")).json()}catch(e){preview=null}}
 }
@@ -650,25 +654,29 @@ function drawKh(){
       h+=`<div class="khc${on?" on":""}" data-id="${id}"><img class="hd" src="img/head.webp" alt="" loading="lazy"><img class="zoomable" src="img/r/${id}.webp" alt="${esc("رواية شعبة: "+e.sh)}" loading="lazy">${e.note?`<img class="nt" src="img/n/${e.note}.webp" alt="حاشية" loading="lazy">`:""}
       <div class="acts"><button class="play" data-id="${id}"${t?"":" disabled"}><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>${t?"استمع لقراءة الشيخ":"الصوت قيد الربط"}</button><span class="bp">الكتاب ص ${ar(e.bp)}</span></div></div>`});
     h=`<div class="rep" role="group" aria-label="تكرار الاستماع"><span>التكرار</span>${[1,2,3,0].map(n=>`<button data-rep="${n}" aria-pressed="${repN===n}">${n?ar(n):"∞"}</button>`).join("")}</div>`+h;
+    const rk=`${sn}_${a}`;
+    if(KR.has(`${sn}:${a}`)){h+=`<div class="rcs"><p>تلاوة الآية كاملة بصوت الشيخ علي الحذيفي</p><div class="row"><button class="play alt" data-id="h:${rk}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>برواية حفص</button><button class="play alt" data-id="s:${rk}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>برواية شعبة</button></div></div>`;clip("h:"+rk);clip("s:"+rk)}
     ids.forEach(id=>clip(id));}
   $("#shBody").innerHTML=h;$("#shBody").scrollTop=0;
   const on=$("#shBody").querySelector(".khc.on");if(on)setTimeout(()=>on.scrollIntoView({block:"nearest"}),60);
 }
 $("#shBody").addEventListener("click",e=>{
   const z=e.target.closest("img.zoomable");if(z){const c=z.closest(".khc");$("#zoomb").innerHTML=`<img src="img/head.webp" alt=""><img src="${z.getAttribute("src")}" alt="">`;$("#zoomv").classList.add("on");return}
-  const r=e.target.closest("[data-rep]");if(r){repN=+r.dataset.rep;store.set("rep",repN);document.querySelectorAll("[data-rep]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.rep===repN));if(auId>=0)updBar();return}
-  const b=e.target.closest(".play");if(b&&!b.disabled)playEntry(+b.dataset.id)});
+  const r=e.target.closest("[data-rep]");if(r){repN=+r.dataset.rep;store.set("rep",repN);document.querySelectorAll("[data-rep]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.rep===repN));if(auId!==-1)updBar();return}
+  const b=e.target.closest(".play");if(b&&!b.disabled){const v=b.dataset.id;playEntry(/^\d+$/.test(v)?+v:v)}});
 /* each entry has its own short clip (audio/c/<row>.m4a), loaded as soon as its ayah panel opens, so playback starts at once */
 let repN=store.get("rep",1),auId=-1,auDone=0,cur=null,repT=null;const clips={};
-function clip(id){if(!clips[id]){const a=new Audio();a.preload="auto";a.src=`audio/c/${id}.m4a`;a.addEventListener("ended",()=>onEnded(id));clips[id]=a}return clips[id]}
-function updBar(){const e=KH.entries[auId];if(!e)return;const n=repN?`  (${ar(auDone+1)}/${ar(repN)})`:"  (∞)";
+function clip(id){if(!clips[id]){const a=new Audio();a.preload="auto";a.src=typeof id==="string"?`audio/${id[0]}/${id.slice(2)}.m4a`:`audio/c/${id}.m4a`;a.addEventListener("ended",()=>onEnded(id));clips[id]=a}return clips[id]}
+function updBar(){const n=repN?`  (${ar(auDone+1)}/${ar(repN)})`:"  (∞)";
+  if(typeof auId==="string"){const [s0,a0]=auId.slice(2).split("_").map(Number);$("#audTxt").textContent=`سورة ${SURAHS[s0-1]} · الآية ${ar(a0)} · ${auId[0]==="h"?"حفص":"شعبة"} (الحذيفي)${repN===1?"":n}`;return}
+  const e=KH.entries[auId];if(!e)return;
   $("#audTxt").textContent=`سورة ${SURAHS[e.s-1]} · الآية ${ar(e.a.join("، "))}${repN===1?"":n}`}
-function playEntry(id){const e=KH.entries[id];if(!entryTime(e))return;
+function playEntry(id){if(typeof id!=="string"){const e=KH.entries[id];if(!entryTime(e))return}
   if(auId===id&&cur&&!cur.paused){stopAudio();return}
   stopAudio();auId=id;auDone=0;cur=clip(id);cur.currentTime=0;
   cur.play().catch(()=>toast("تعذّر تشغيل الصوت"));
   updBar();$("#audBar").classList.add("on");
-  document.querySelectorAll(".play").forEach(x=>x.classList.toggle("on",+x.dataset.id===id))}
+  document.querySelectorAll(".play").forEach(x=>x.classList.toggle("on",x.dataset.id===String(id)))}
 function onEnded(id){if(id!==auId)return;auDone++;
   if(repN===0||auDone<repN){updBar();repT=setTimeout(()=>{if(auId!==id)return;cur.currentTime=0;cur.play().catch(()=>{})},700)}else stopAudio()}
 function stopAudio(){clearTimeout(repT);if(cur){cur.pause()}auId=-1;$("#audBar").classList.remove("on");document.querySelectorAll(".play.on").forEach(x=>x.classList.remove("on"))}
