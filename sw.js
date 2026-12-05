@@ -1,5 +1,5 @@
 // Offline cache: app shell + data (network-first), mushaf pages and fonts (cache-first once fetched).
-const SHELL = "shuba-shell-v12", RUNTIME = "shuba-runtime-v1";
+const SHELL = "shuba-shell-v13", RUNTIME = "shuba-runtime-v1";
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "data/text_preview.json", "data/khilaf.json", "img/head.webp", "icon-192.png", "icon-512.png", "fonts/hafs.18.woff2","fonts/Amiri-Regular.ttf","fonts/Amiri-Bold.ttf","fonts/AmiriQuran-Regular.ttf"];
 
 self.addEventListener("install", e => {
@@ -12,7 +12,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
   const isRemote = /cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(url.host)
-    || (url.origin === location.origin && (url.pathname.includes("/data/q4/") || url.pathname.includes("/img/")));  // fonts and fixed page layouts never change
+    || (url.origin === location.origin && (url.pathname.includes("/data/q4/") || url.pathname.includes("/fonts/q4/") || url.pathname.includes("/img/")));  // fonts and fixed page layouts never change
   if (isRemote) {
     e.respondWith(caches.open(RUNTIME).then(async c => {
       const hit = await c.match(e.request);

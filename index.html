@@ -466,7 +466,7 @@ function entriesFor(key){return (DATA.entries[key]||[]).filter(e=>!st.hidden.has
 /* ---------- Madinah page source: Madinah Mushaf 1441H (QCF4 glyphs) ----------
    Page layout: data/q4/{page}.json, compacted from github.com/MohamadHajjRabee/quran-qcf4 (MIT data).
    Fonts (King Fahd Complex, calligraphy Uthman Taha; QCF4 by Ahmad ElGharib) are loaded from the author's CDN, not copied. */
-const Q4_FONT_BASES=window.Q4_FONT_BASES||["https://cdn.jsdelivr.net/npm/quran-qcf4@1.1.0/fonts-woff2/","https://cdn.jsdelivr.net/gh/MohamadHajjRabee/quran-qcf4@5130511027e769f0a8f4eeb7f00f46bde3788d60/fonts-woff2/"];
+const Q4_FONT_BASES=window.Q4_FONT_BASES||["fonts/q4/","https://cdn.jsdelivr.net/npm/quran-qcf4@1.1.0/fonts-woff2/","https://cdn.jsdelivr.net/gh/MohamadHajjRabee/quran-qcf4@5130511027e769f0a8f4eeb7f00f46bde3788d60/fonts-woff2/"];
 const q4file=n=>n===0?"QCF4_QBSML.woff2":`QCF4_Hafs_${String(n).padStart(2,"0")}_W.woff2`;
 const fontsLoaded={};
 function loadQ4Font(n){
